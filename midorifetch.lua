@@ -292,8 +292,6 @@ local function main(cliArgs)
     M.display(asciiFile)
 end
 
--- Execute as script - use global 'arg' table which exists in all Lua versions
--- when run from command line
 if arg then
     local cliArgs = {}
     for i = 1, #arg do
