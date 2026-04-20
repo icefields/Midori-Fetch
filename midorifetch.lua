@@ -1,3 +1,4 @@
+package.path = package.path .. ";" .. debug.getinfo(1, "S").source:match("^@(.+)/") .. "/midorifetch_lib.lua"
 local midoriFetchlib = require("midorifetch_lib")
 
 -- CLI entry point using global arg table (works in all Lua versions)
