@@ -1,10 +1,17 @@
-package.path = package.path .. ";" .. debug.getinfo(1, "S").source:match("^@(.+)/") .. "/midorifetch_lib.lua"
+local function getScriptDir()
+    local info = debug.getinfo(1, "S")
+    local src = info and info.source or ""
+    local dir = src:match("^@(.*[/\\])") or "./"
+    return dir
+end
+
+package.path = package.path .. ";" .. getScriptDir() .. "midorifetch_lib.lua"
+-- package.path = package.path .. ";" .. debug.getinfo(1, "S").source:match("^@(.+)/") .. "/midorifetch_lib.lua"
 local midoriFetchlib = require("midorifetch_lib")
 
--- CLI entry point using global arg table (works in all Lua versions)
 local function main(cliArgs)
     local asciiFile = nil
-    
+
     for _, argVal in ipairs(cliArgs) do
         if argVal == "-h" or argVal == "--help" then
             print("Usage: midori-fetch.lua [ascii_file]")
@@ -15,7 +22,7 @@ local function main(cliArgs)
             asciiFile = argVal
         end
     end
-    
+
     midoriFetchlib.display(asciiFile)
 end
 
